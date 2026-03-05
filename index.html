@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anytime Capital — Growth Diagnosis · Kairo Growth Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #080f1a;
+  --dark: #0a1628;
+  --blue: #1040a0;
+  --blue-pale: #eef2fc;
+  --gold: #e8a020;
+  --gold-pale: #fdf4e0;
+  --red: #bf3535;
+  --red-pale: #fdf0ef;
+  --green: #1a7a45;
+  --green-pale: #e8f5ee;
+  --off-white: #f8f9fc;
+  --warm: #f2f4f9;
+  --border: #dde3ee;
+  --muted: #6b7280;
+  --text: #1a2235;
+  --white: #fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;}
+
+/* COVER — dark futuristic */
+.cover{background:var(--ink);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 60px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-160px;right:-100px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,.09) 0%,transparent 70%);pointer-events:none;}
+.cover::after{content:'';position:absolute;bottom:-80px;left:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(16,64,160,.12) 0%,transparent 70%);pointer-events:none;}
+.cover-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.cover-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;position:relative;}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:400;color:#fff;line-height:1.1;max-width:740px;margin-bottom:22px;position:relative;}
+.cover h1 em{font-style:italic;color:var(--gold);}
+.cover-sub{font-size:17px;color:rgba(255,255,255,.48);max-width:460px;line-height:1.75;margin-bottom:60px;position:relative;}
+.cover-stats{display:flex;gap:48px;flex-wrap:wrap;position:relative;}
+.stat label{display:block;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:6px;}
+.stat span{font-size:15px;color:rgba(255,255,255,.75);}
+.scroll-hint{position:absolute;bottom:36px;left:60px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.18);display:flex;align-items:center;gap:10px;}
+.scroll-hint::before{content:'';display:block;width:32px;height:1px;background:rgba(255,255,255,.12);}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.07);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 40px;}
+.nav::-webkit-scrollbar{display:none;}
+.nav a{font-size:11px;font-weight:500;letter-spacing:.5px;color:rgba(255,255,255,.35);padding:16px 18px;white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent;transition:all .2s;}
+.nav a:hover{color:rgba(255,255,255,.7);}
+.nav a.active{color:#fff;border-bottom-color:var(--gold);}
+
+/* LAYOUT */
+.section{max-width:920px;margin:0 auto;padding:76px 40px;}
+.section+.section{border-top:1px solid var(--border);}
+.alt-bg{background:var(--warm);}
+.dark-strip{background:var(--dark);}
+.dark-strip .inner{max-width:920px;margin:0 auto;padding:76px 40px;}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+h2.serif{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.75rem);font-weight:400;color:var(--dark);line-height:1.2;margin-bottom:18px;}
+.dark-strip h2.serif,.dark-cover h2.serif{color:#fff;}
+.intro-text{font-size:15.5px;color:var(--muted);line-height:1.8;max-width:640px;margin-bottom:44px;}
+.dark-strip .intro-text{color:rgba(255,255,255,.5);}
+
+/* DIAGNOSIS */
+.diagnosis-quote{background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:0 4px 4px 0;padding:30px 34px;margin-bottom:44px;}
+.diagnosis-quote p{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--dark);line-height:1.72;}
+
+/* GAP GRID */
+.gap-grid{display:grid;grid-template-columns:1fr 60px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:6px;padding:36px 32px;margin:44px 0;}
+.gap-col h3{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.gap-col.now h3{color:var(--red);}
+.gap-col.future h3{color:var(--green);}
+.gap-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.gap-col ul li{font-size:13.5px;color:var(--text);display:flex;gap:9px;align-items:flex-start;line-height:1.45;}
+.gap-col.now li::before{content:'✕';color:var(--red);font-size:11px;flex-shrink:0;margin-top:2px;font-weight:700;}
+.gap-col.future li::before{content:'✓';color:var(--green);font-size:12px;flex-shrink:0;margin-top:1px;font-weight:700;}
+.gap-mid{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.gap-arrow{font-size:22px;color:var(--gold);}
+.gap-mid-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);text-align:center;}
+
+/* FUNNEL TABLE */
+.funnel-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.funnel-table th{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dark);background:var(--warm);padding:14px 18px;text-align:left;}
+.funnel-table td{font-size:13.5px;padding:14px 18px;border-top:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.funnel-table td:first-child{font-weight:600;color:var(--dark);width:120px;white-space:nowrap;}
+.funnel-table td:nth-child(2){width:110px;}
+.pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;}
+.pill.strong{background:var(--green-pale);color:var(--green);}
+.pill.moderate{background:var(--gold-pale);color:#8a6520;}
+.pill.weak{background:var(--red-pale);color:var(--red);}
+.pill.missing{background:#eee;color:#666;}
+.pill.critical{background:#1a0808;color:#ff6b6b;}
+
+/* SCORES */
+.scores-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin:32px 0;}
+.score-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:20px 18px;}
+.score-card .score-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:400;line-height:1;margin-bottom:8px;}
+.score-card.high .score-num{color:var(--green);}
+.score-card.mid .score-num{color:var(--gold);}
+.score-card.low .score-num{color:var(--red);}
+.score-card h4{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:5px;}
+.score-card p{font-size:12px;color:var(--muted);line-height:1.5;}
+.score-alert{background:var(--red-pale);border:1px solid rgba(191,53,53,.14);border-radius:4px;padding:16px 20px;margin-top:20px;font-size:14px;color:#7a1a1a;line-height:1.6;}
+.score-alert strong{color:var(--red);}
+
+/* PROBLEMS */
+.prob-stack{display:flex;flex-direction:column;gap:16px;}
+.prob-card{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:box-shadow .2s;}
+.prob-card:hover{box-shadow:0 4px 18px rgba(0,0,0,.07);}
+.prob-trigger{width:100%;padding:22px 26px;background:#fff;border:none;cursor:pointer;display:flex;align-items:flex-start;gap:18px;text-align:left;transition:background .15s;}
+.prob-trigger:hover{background:#fafcff;}
+.prob-card.open .prob-trigger{background:#fafcff;border-bottom:1px solid var(--border);}
+.prob-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:400;color:var(--gold);line-height:1;flex-shrink:0;margin-top:-3px;}
+.prob-text{flex:1;}
+.prob-title{font-size:16px;font-weight:600;color:var(--dark);line-height:1.3;margin-bottom:5px;}
+.prob-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.tag-pill{display:inline-block;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:2px;}
+.tag-pill.danger{background:var(--red-pale);color:var(--red);}
+.tag-pill.warning{background:var(--gold-pale);color:#8a6520);}
+.prob-sub{font-size:12.5px;color:var(--muted);}
+.prob-chevron{width:22px;height:22px;color:var(--muted);transition:transform .25s;flex-shrink:0;margin-top:3px;}
+.prob-card.open .prob-chevron{transform:rotate(180deg);}
+.prob-body{display:none;padding:26px 26px 26px 64px;}
+.prob-card.open .prob-body{display:block;}
+.prob-body p{font-size:14.5px;color:#444;line-height:1.78;margin-bottom:14px;}
+.prob-body p:last-child{margin-bottom:0;}
+.cost-box{background:var(--red-pale);border:1px solid rgba(191,53,53,.14);border-radius:3px;padding:15px 18px;margin:18px 0;display:flex;gap:11px;align-items:flex-start;}
+.cost-box .icon{font-size:17px;flex-shrink:0;margin-top:1px;}
+.cost-box p{font-size:13.5px;color:#7a1a1a;margin:0;line-height:1.6;}
+.cost-box strong{color:var(--red);}
+
+/* FIX CARDS */
+.fix-stack{display:flex;flex-direction:column;gap:28px;}
+.fix-card{background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.fix-head{padding:26px 30px;display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:start;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#f8faff,#fff);}
+.fix-icon{width:52px;height:52px;border-radius:50%;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.fix-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.fix-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:500;color:var(--dark);line-height:1.25;margin-bottom:7px;}
+.fix-card .fix-desc{font-size:13.5px;color:var(--muted);line-height:1.6;}
+.fix-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:26px 30px;}
+.fix-cols h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dark);margin-bottom:12px;}
+.fix-cols ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.fix-cols li{font-size:13.5px;color:var(--text);display:flex;gap:9px;align-items:flex-start;line-height:1.5;}
+.fix-cols li::before{content:'→';color:var(--gold);font-size:12px;flex-shrink:0;margin-top:1px;}
+.fix-outcome{padding:16px 30px;background:var(--green-pale);border-top:1px solid rgba(26,122,69,.1);display:flex;gap:11px;align-items:flex-start;}
+.fix-outcome .icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.fix-outcome p{font-size:13px;color:var(--green);font-weight:500;line-height:1.5;}
+
+/* MATH */
+.math-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:28px;}
+.math-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:4px;padding:26px 22px;}
+.math-card .big{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:400;color:var(--gold);line-height:1;margin-bottom:8px;}
+.math-card h4{font-size:13px;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:6px;}
+.math-card p{font-size:12px;color:rgba(255,255,255,.38);line-height:1.5;}
+.math-note{font-size:13px;color:rgba(255,255,255,.38);font-style:italic;line-height:1.65;max-width:600px;}
+
+/* OUTREACH */
+.outreach-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:20px;}
+.otab{flex:1;padding:12px 16px;font-size:12px;font-weight:600;letter-spacing:.3px;cursor:pointer;background:#fff;border:none;color:var(--muted);transition:all .15s;text-align:center;}
+.otab.active{background:var(--dark);color:#fff;}
+.email-panel{display:none;}
+.email-panel.active{display:block;}
+.email-box{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.email-subj{background:var(--dark);color:rgba(255,255,255,.45);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;display:flex;gap:14px;align-items:center;}
+.email-subj span{color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;}
+.email-body{padding:28px 26px;font-size:14.5px;color:var(--text);line-height:1.8;white-space:pre-wrap;font-family:'Inter',sans-serif;}
+.email-actions{padding:12px 22px;background:var(--warm);border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;}
+.score-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-pale);color:var(--green);font-size:12px;font-weight:600;padding:6px 14px;border-radius:2px;}
+.copy-btn{font-size:12px;font-weight:600;padding:7px 18px;background:var(--dark);color:#fff;border:none;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .15s;}
+.copy-btn:hover{background:var(--blue);}
+.copy-btn.copied{background:#1a7a45;}
+.email-why{margin-top:14px;background:var(--gold-pale);border:1px solid rgba(232,160,32,.18);border-radius:4px;padding:16px 20px;font-size:13.5px;color:#6b4a0e;line-height:1.65;}
+.email-why strong{color:#b8760e;}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:36px;}
+.tl::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:28px;}
+.tl-item::before{content:'';position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--off-white);}
+.tl-phase{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.tl-item h3{font-size:15.5px;font-weight:600;color:var(--dark);margin-bottom:6px;}
+.tl-item p{font-size:13.5px;color:var(--muted);line-height:1.65;}
+
+/* CLOSING */
+.closing{background:var(--dark);padding:96px 40px;text-align:center;}
+.closing h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:400;color:#fff;line-height:1.2;max-width:560px;margin:0 auto 18px;}
+.closing h2 em{font-style:italic;color:var(--gold);}
+.closing p{font-size:16px;color:rgba(255,255,255,.45);max-width:460px;margin:0 auto 44px;line-height:1.75;}
+.cta-btn{display:inline-block;background:var(--gold);color:#fff;font-size:14px;font-weight:600;letter-spacing:.5px;padding:15px 34px;border-radius:3px;text-decoration:none;transition:background .2s;}
+.cta-btn:hover{background:#c8880e;}
+.closing-note{margin-top:24px;font-size:12px;color:rgba(255,255,255,.18);}
+footer{background:#040b14;color:rgba(255,255,255,.22);text-align:center;padding:26px;font-size:12px;}
+footer span{color:var(--gold);}
+
+@media(max-width:680px){
+  .cover{padding:60px 24px;min-height:auto;padding-bottom:80px;}
+  .section{padding:52px 22px;}
+  .gap-grid{grid-template-columns:1fr;}
+  .gap-mid{display:none;}
+  .fix-cols{grid-template-columns:1fr;}
+  .prob-body{padding-left:22px;}
+  .nav{padding:0 14px;}
+  .cover-stats{gap:24px;}
+  .scroll-hint{left:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-grid-lines"></div>
+  <div class="cover-tag">Kairo Growth Agency · Growth Diagnosis</div>
+  <h1>Anytime Capital has<br>built a <em>differentiated product.</em><br>The world just doesn't<br>know it exists yet.</h1>
+  <p class="cover-sub">A full audit of Anytime Capital's growth gaps — and three precise systems to fix them.</p>
+  <div class="cover-stats">
+    <div class="stat"><label>Prepared for</label><span>Kip Karani, Founder & CEO</span></div>
+    <div class="stat"><label>Prepared by</label><span>Kairo Growth Agency</span></div>
+    <div class="stat"><label>Confidence score</label><span>71 / 100</span></div>
+    <div class="stat"><label>Date</label><span>March 2026</span></div>
+  </div>
+  <div class="scroll-hint">Scroll to read</div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#diagnosis" class="active">Diagnosis</a>
+  <a href="#funnel">Funnel Audit</a>
+  <a href="#problems">The 4 Problems</a>
+  <a href="#fixes">The 3 Fixes</a>
+  <a href="#math">The Math</a>
+  <a href="#outreach">Outreach Copy</a>
+  <a href="#plan">90-Day Plan</a>
+</nav>
+
+<!-- DIAGNOSIS -->
+<div id="diagnosis">
+<div class="section">
+  <div class="eyebrow">The honest diagnosis</div>
+  <h2 class="serif">The product is differentiated. The problem is that nobody knows it exists — and the few who find it don't trust it yet.</h2>
+  <div class="diagnosis-quote">
+    <p>"Anytime Capital sits at one of the most defensible intersections in fintech: FDIC-insured banking and crypto, in one place, fee-free. The product is genuinely rare. The gap is almost entirely distribution and trust — both of which are fixable."</p>
+  </div>
+  <p style="font-size:15.5px;color:#444;line-height:1.8;margin-bottom:18px;">A platform with 1,000+ customers, FDIC-insured accounts, 55,000 fee-free ATMs, and 25+ cryptocurrencies available — all in one app — should have tens of thousands of users and a recognizable brand in the fintech space. Anytime Capital has 24 LinkedIn followers and a C+ BBB rating.</p>
+  <p style="font-size:15.5px;color:#444;line-height:1.8;margin-bottom:18px;">This is not a product problem. The concept is compelling and the delivery mechanism works. The gap is entirely in distribution (nobody knows it exists) and trust (the people who find it can't verify it's legitimate). In fintech, trust is the currency. Without it, even the best product sits idle.</p>
+  <p style="font-size:15.5px;color:#444;line-height:1.8;">The path from 1,000 customers to 10,000 customers runs through three things: making Kip and Anytime Capital visible through authority content, targeting the business banking ICP with precision paid campaigns, and repairing the trust signals that are actively destroying conversion from any traffic that does arrive.</p>
+
+  <div class="gap-grid">
+    <div class="gap-col now">
+      <h3>Where Anytime Capital Is Now</h3>
+      <ul>
+        <li>24 LinkedIn followers — essentially no social presence</li>
+        <li>No paid ads detected on Meta, Google, or LinkedIn</li>
+        <li>No content marketing, no YouTube, no regular posts</li>
+        <li>C+ BBB rating actively working against conversion</li>
+        <li>No email nurture sequence for warm prospects</li>
+        <li>No case studies, no testimonials, no trust signals visible on the site</li>
+      </ul>
+    </div>
+    <div class="gap-mid">
+      <div class="gap-arrow">→</div>
+      <div class="gap-mid-label">90 days</div>
+    </div>
+    <div class="gap-col future">
+      <h3>Where Anytime Capital Could Be</h3>
+      <ul>
+        <li>500–2,000 new LinkedIn followers/month from founder content</li>
+        <li>9–18 new business accounts/month from targeted LinkedIn + Google ads</li>
+        <li>BBB rating resolved, Trustpilot profile with 50–100 reviews</li>
+        <li>Trust page with FDIC documentation, testimonials, and press</li>
+        <li>Email nurture converting warm leads who need 7–12 touchpoints</li>
+        <li>Kip established as the go-to voice on banking + crypto for entrepreneurs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FUNNEL AUDIT -->
+<div id="funnel" class="alt-bg" style="border-top:1px solid var(--border);">
+<div class="section" style="background:transparent;">
+  <div class="eyebrow">Funnel map</div>
+  <h2 class="serif">Where the customer journey collapses</h2>
+  <p class="intro-text">Every layer of the customer acquisition funnel was assessed. Two layers are completely absent. One is actively destroying conversion.</p>
+
+  <table class="funnel-table">
+    <thead>
+      <tr><th>Layer</th><th>Status</th><th>What We Found</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Awareness</td><td><span class="pill critical">Critical</span></td><td>24 LinkedIn followers. No Meta ads. No Google ads. No content marketing. No PR beyond a few Atlanta Business Journal mentions. The brand is essentially invisible to its target market.</td></tr>
+      <tr><td>Interest</td><td><span class="pill weak">Weak</span></td><td>Website is clean and modern with Enroll and Get Started CTAs. But no lead magnet, no educational content series, and no specific reason to trust a new fintech company with your banking relationship.</td></tr>
+      <tr><td>Consideration</td><td><span class="pill missing">Missing</span></td><td>No email nurture sequence. No retargeting. No educational content series. No case studies or customer stories anywhere. The average fintech prospect needs 7–12 touchpoints before opening an account. There are currently zero touchpoints after the first visit.</td></tr>
+      <tr><td>Decision</td><td><span class="pill moderate">Moderate</span></td><td>Enrollment flow exists. But a C+ BBB rating and low Scamadviser trust score are actively working against conversion. Prospects who Google "Anytime Capital reviews" find reasons not to sign up.</td></tr>
+      <tr><td>Retention</td><td><span class="pill missing">Missing</span></td><td>No visible post-enrollment communication strategy. No upsell or cross-sell content. No mechanism to turn existing 1,000+ customers into advocates or referral sources.</td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:28px;background:var(--red-pale);border:1px solid rgba(191,53,53,.14);border-radius:4px;padding:18px 22px;">
+    <p style="font-size:14px;color:#7a1a1a;line-height:1.65;"><strong style="color:var(--red);">Primary bottleneck: Awareness + Trust.</strong> In fintech, trust is the currency. A company with 24 LinkedIn followers, no content, no case studies, and a C+ BBB rating is asking cold strangers to trust it with their money. That is an almost impossible ask regardless of how good the product is. Both problems are fixable.</p>
+  </div>
+</div>
+</div>
+
+<!-- PROBLEMS -->
+<div id="problems">
+<div class="section">
+  <div class="eyebrow">Value equation scoring</div>
+  <h2 class="serif">The 4 components — and the catastrophic trust gap</h2>
+  <p class="intro-text">Scored across the four dimensions every prospect subconsciously evaluates before opening an account. One score is disqualifying everything else.</p>
+
+  <div class="scores-grid">
+    <div class="score-card high">
+      <div class="score-num">9/10</div>
+      <h4>Dream Outcome</h4>
+      <p>"Bank and buy crypto in one place, fee-free, FDIC-insured" — highly desirable for the crypto-curious mainstream consumer and business owner.</p>
+    </div>
+    <div class="score-card low">
+      <div class="score-num">3/10</div>
+      <h4>Perceived Likelihood</h4>
+      <p>No social proof, low trust scores, minimal brand presence. Prospects cannot verify the promise is real. This is the score killing everything else.</p>
+    </div>
+    <div class="score-card high">
+      <div class="score-num">8/10</div>
+      <h4>Time to Result</h4>
+      <p>Instant enrollment, immediate account access. The speed of onboarding is a genuine competitive advantage — it just needs to be surfaced.</p>
+    </div>
+    <div class="score-card mid">
+      <div class="score-num">7/10</div>
+      <h4>Effort & Sacrifice</h4>
+      <p>Simple enrollment flow, multiple payment options. Solid but undermined by the trust gap — no one will complete a simple enrollment if they don't trust the company.</p>
+    </div>
+  </div>
+
+  <div class="score-alert"><strong>Lowest component by a wide margin: Perceived Likelihood of Achievement (3/10).</strong> The dream outcome is a 9. The delivery is fast and easy. But the trust gap is catastrophic. Nobody will open a bank account — or move their crypto activity — to a company they cannot verify is legitimate. This is the single highest-priority fix in the entire growth plan.</div>
+
+  <div style="margin-top:56px;">
+    <div class="eyebrow">Root cause analysis</div>
+    <h2 class="serif" style="margin-bottom:12px;">The 4 problems preventing Anytime Capital from growing</h2>
+    <p style="font-size:14.5px;color:var(--muted);line-height:1.7;margin-bottom:32px;">Each one has a direct, measurable cost. Click to expand the full breakdown.</p>
+
+    <div class="prob-stack">
+
+      <div class="prob-card open" id="p1">
+        <button class="prob-trigger" onclick="toggleP('p1')">
+          <div class="prob-num">01</div>
+          <div class="prob-text">
+            <div class="prob-title">Nobody knows Anytime Capital exists — and the brand has zero authority</div>
+            <div class="prob-meta"><span class="tag-pill danger">Critical</span><span class="prob-sub">24 LinkedIn followers · No content · No YouTube · No press strategy</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>The average fintech prospect needs 7–12 touchpoints before opening an account. Without a content engine, Anytime Capital cannot generate even one touchpoint beyond the first website visit. Every potential customer who finds the brand and cannot find anything else — no LinkedIn posts, no YouTube videos, no press coverage, no founder story — treats that absence as a red flag.</p>
+          <p>Kip Karani has a genuinely compelling story: FSU graduate, built businesses that reached 100M+ customers across all 50 states, scratch golfer, now building a platform that bridges traditional banking and crypto in a way no legacy bank can. That story is entirely invisible. The LinkedIn profile exists. The company page exists. Neither is being used.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>The difference between 1,000 customers and 10,000 customers is <strong>almost entirely a function of trust-building at scale</strong>. A consistent LinkedIn + YouTube content strategy from a fintech founder typically generates 500–2,000 new followers per month within 90 days and drives 20–40% more inbound website traffic. A single viral LinkedIn post from Kip's profile could generate 50–200 new account enrollments in 48 hours.</p></div>
+        </div>
+      </div>
+
+      <div class="prob-card" id="p2">
+        <button class="prob-trigger" onclick="toggleP('p2')">
+          <div class="prob-num">02</div>
+          <div class="prob-text">
+            <div class="prob-title">The most valuable customer segment — businesses — is completely unaddressed</div>
+            <div class="prob-meta"><span class="tag-pill danger">Critical</span><span class="prob-sub">No LinkedIn ads · No business banking page · No B2B nurture sequence</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>Anytime Capital serves two ICPs: individual consumers and businesses. The business ICP is significantly more valuable — businesses hold larger balances, generate more transaction volume, have higher crypto activity, and have a far higher lifetime value. Yet there is no marketing specifically targeting Atlanta-based small business owners, e-commerce entrepreneurs, freelancers, or crypto-curious business owners.</p>
+          <p>Kip's own background is in e-commerce and business. He understands this customer intimately. Yet that understanding is not translating into targeted outreach to the segment most likely to have the highest account balances and the most crypto activity — the two biggest revenue drivers for the platform.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>A business checking account at Anytime Capital generates significantly more revenue than a personal account. <strong>50 business accounts at an average balance of $50,000 represents $2.5M in deposits under management per month</strong>, with proportionally higher fee and transaction revenue. The cost to acquire a business banking customer through targeted LinkedIn ads is typically $50–$150 per lead — a fraction of the lifetime value of a business banking relationship.</p></div>
+        </div>
+      </div>
+
+      <div class="prob-card" id="p3">
+        <button class="prob-trigger" onclick="toggleP('p3')">
+          <div class="prob-num">03</div>
+          <div class="prob-text">
+            <div class="prob-title">The C+ BBB rating is actively destroying conversion from every traffic source</div>
+            <div class="prob-meta"><span class="tag-pill danger">Critical</span><span class="prob-sub">C+ BBB · Low Scamadviser score · Zero public testimonials</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>Anytime Capital has a C+ BBB rating due to an unresolved complaint, a low Scamadviser trust score, and almost no public reviews or testimonials. In fintech, where prospects are deciding whether to trust a company with their money, these trust signals are deal-killers. A prospect who Googles "Anytime Capital reviews" will find reasons not to sign up — before they've seen any reason to sign up.</p>
+          <p>Research shows that 84% of consumers trust online reviews as much as personal recommendations. In financial services, this number is higher. Every dollar currently spent on any form of marketing is being partially wasted because the trust infrastructure is broken. A prospect lands on the site, finds it interesting, Googles the company name, finds the BBB rating and the low trust score, and leaves.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>Moving from a C+ BBB rating to an A rating and building 50–100 Trustpilot reviews <strong>typically increases website conversion rates by 15–25% in fintech</strong>. For Anytime Capital, this means 15–25% more enrollments from the same traffic — without spending a dollar more on acquisition. This is the highest-ROI fix per dollar of effort in the entire plan.</p></div>
+        </div>
+      </div>
+
+      <div class="prob-card" id="p4">
+        <button class="prob-trigger" onclick="toggleP('p4')">
+          <div class="prob-num">04</div>
+          <div class="prob-text">
+            <div class="prob-title">1,000+ existing customers are not being activated as a trust-building asset</div>
+            <div class="prob-meta"><span class="tag-pill warning">High Priority</span><span class="prob-sub">No testimonial campaign · No referral system · Existing base sitting idle</span></div>
+          </div>
+          <svg class="prob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="prob-body">
+          <p>Anytime Capital has 1,000+ existing customers who have opened accounts, used the platform, and presumably had a positive enough experience to stay. Not one of them is visible anywhere on the website, on LinkedIn, or in any marketing material. There are no testimonials, no customer stories, no "here's what real users say about banking with us" content of any kind.</p>
+          <p>In fintech, this is the most powerful trust signal available: real people saying real things about their experience with their real money. A single email to Anytime Capital's 1,000+ customers asking for a Trustpilot review could generate 50–100 reviews within a week — instantly transforming the brand's trust profile at near-zero cost.</p>
+          <div class="cost-box"><div class="icon">⚡</div><p>A "Customer Story" campaign reaching out to Anytime Capital's existing base for 20–30 written testimonials and 5–10 video testimonials would provide <strong>social proof content for the website, LinkedIn, and ad creative for months</strong>. This is the fastest, cheapest trust-building initiative available — and it is not being used.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- THE 3 FIXES -->
+<div id="fixes" class="alt-bg" style="border-top:1px solid var(--border);">
+<div class="section" style="background:transparent;">
+  <div class="eyebrow">The solution</div>
+  <h2 class="serif">Three fixes. Precise sequence. Measurable outcomes at each stage.</h2>
+  <p class="intro-text">Each fix targets a specific growth constraint with a defined system, specific deliverables, and trackable results within 90 days.</p>
+
+  <div class="fix-stack">
+
+    <div class="fix-card">
+      <div class="fix-head">
+        <div class="fix-icon">📢</div>
+        <div>
+          <div class="fix-label">Fix 01 · Install First</div>
+          <h3>Build the Authority Content Engine — LinkedIn + YouTube + Press</h3>
+          <p class="fix-desc">Make Kip Karani and Anytime Capital visible, credible, and trusted through systematic founder-led content across the platforms where the target audience lives.</p>
+        </div>
+      </div>
+      <div class="fix-cols">
+        <div>
+          <h4>What We Build</h4>
+          <ul>
+            <li>LinkedIn content strategy from Kip's personal profile — 3 posts per week covering crypto banking education, the problem with traditional banks for entrepreneurs, how to use banking and crypto together, and founder stories</li>
+            <li>YouTube channel with 2 videos per month: "How Anytime Capital Works," "Banking + Crypto Explained Simply," "Why We Built This," and customer story interviews</li>
+            <li>3–5 fintech and Atlanta business publication pitches per month — Kip's FSU → Atlanta → fintech founder story is a genuinely compelling media narrative</li>
+            <li>"Trust Page" on the website: FDIC documentation, licensing info, BBB status, customer testimonials, and press mentions in one place</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Why This Wins</h4>
+          <ul>
+            <li>In fintech, people trust founders and people — not brand logos. Kip's personal profile reaches audiences the company page will never touch</li>
+            <li>Kip's background spanning e-commerce, 100M+ customers, and now fintech is a powerful content asset completely unused</li>
+            <li>Educational content (banking + crypto basics) attracts crypto-curious audiences who are already pre-sold on the concept before they reach the product page</li>
+            <li>YouTube videos answer the trust question ("is this real?") more persuasively than any copy can</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fix-outcome">
+        <div class="icon">📈</div>
+        <p>500–2,000 new LinkedIn followers per month within 90 days. 20–40% increase in inbound website traffic. More importantly: the trust infrastructure that converts visitors into account holders. A single viral LinkedIn post from Kip's profile could generate 50–200 new account enrollments in 48 hours.</p>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-head">
+        <div class="fix-icon">🎯</div>
+        <div>
+          <div class="fix-label">Fix 02 · Install Second</div>
+          <h3>Targeted Paid Acquisition — Business Banking ICP on LinkedIn + Google</h3>
+          <p class="fix-desc">Reach the highest-value customer segment — Atlanta business owners and entrepreneurs — with precision targeting on the platforms where they live and make business decisions.</p>
+        </div>
+      </div>
+      <div class="fix-cols">
+        <div>
+          <h4>What We Build</h4>
+          <ul>
+            <li>LinkedIn Ads campaign targeting: Atlanta-based small business owners, e-commerce entrepreneurs, freelancers and contractors, crypto-curious business owners</li>
+            <li>Ad creative focused on three core pain points: "Your bank doesn't understand crypto," "Stop paying ATM fees," "Get paid 2 days early"</li>
+            <li>Dedicated business banking landing page — separate from the consumer homepage — with business features, business testimonials, and a "Schedule a Call with Our Business Team" CTA</li>
+            <li>Google Ads targeting "business banking Atlanta," "crypto business account," "FDIC insured crypto banking," "fintech business account"</li>
+            <li>5-email nurture sequence: welcome + business benefits, how [business type] uses Anytime Capital, crypto banking FAQ for businesses, customer story, "Ready to switch?" conversion email</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How It Performs</h4>
+          <ul>
+            <li>LinkedIn + Google at $5,000/month should generate 30–60 qualified business leads per month at benchmark conversion rates</li>
+            <li>At 30% enrollment rate: 9–18 new business accounts per month</li>
+            <li>Average business account lifetime value: $10,000+ (fees, crypto transactions, balance-based revenue)</li>
+            <li>$5K investment → $90K–$180K in new business account lifetime value monthly</li>
+            <li>Kip's e-commerce background gives him unique authority with e-commerce entrepreneurs — the highest-value segment</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fix-outcome">
+        <div class="icon">📈</div>
+        <p>9–18 new business accounts per month at $5,000/month ad spend. At $10,000 average lifetime value per business account, that represents $90,000–$180,000 in new lifetime value monthly from a $5,000 investment. Business accounts compound in value — higher balances, more transactions, more crypto activity over time.</p>
+      </div>
+    </div>
+
+    <div class="fix-card">
+      <div class="fix-head">
+        <div class="fix-icon">🛡️</div>
+        <div>
+          <div class="fix-label">Fix 03 · Install Third</div>
+          <h3>Fix the Trust Gap — Reputation Management + Social Proof System</h3>
+          <p class="fix-desc">Repair the trust signals that are actively killing conversion from every traffic source. Turn 1,000+ existing customers into a visible, persuasive proof machine.</p>
+        </div>
+      </div>
+      <div class="fix-cols">
+        <div>
+          <h4>What We Build</h4>
+          <ul>
+            <li>Immediate BBB complaint resolution: respond publicly, resolve the issue, request a rating update. This is the single fastest trust improvement available</li>
+            <li>Trustpilot profile setup + customer email campaign: one email to 1,000+ existing customers could generate 50–100 reviews in a week</li>
+            <li>"Customer Story" campaign: 20–30 written testimonials and 5–10 video testimonials from existing customers featured on website, LinkedIn, and in ad creative</li>
+            <li>"Why We're Different" page: directly answers "Is Anytime Capital safe?", "Is my money FDIC insured?", "What happens if I have a problem?" with transparent answers and documentation</li>
+            <li>"Featured In" press section on homepage with Atlanta Business Journal and any other press mentions</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Why Trust Comes Before Ads</h4>
+          <ul>
+            <li>Every dollar spent on advertising while the trust gap is broken is partially wasted — the ad brings the prospect in, the BBB rating sends them away</li>
+            <li>84% of consumers trust online reviews as much as personal recommendations. In financial services, this number is higher</li>
+            <li>A Trust Page with FDIC documentation and customer testimonials answers the "is this real?" question before it becomes an objection</li>
+            <li>Fixing trust first unlocks the full value of every other marketing investment — ads, content, and referrals all convert better when the trust foundation is solid</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fix-outcome">
+        <div class="icon">📈</div>
+        <p>Moving from a C+ BBB rating to an A rating and building 50–100 Trustpilot reviews typically increases website conversion rates by 15–25% in fintech. For Anytime Capital, this means 15–25% more enrollments from the same traffic — without spending a dollar more on acquisition. This is the highest-ROI initiative per dollar of effort in this plan.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- MATH -->
+<div id="math" class="dark-strip">
+<div class="inner">
+  <div class="eyebrow">The upside</div>
+  <h2 class="serif">What this looks like in 12 months</h2>
+  <p class="intro-text">Conservative projections based on fintech industry benchmarks — not optimistic assumptions.</p>
+  <div class="math-grid">
+    <div class="math-card"><div class="big">500–2K</div><h4>New LinkedIn followers/month</h4><p>From Kip's personal content strategy within 90 days of launch. Personal profiles outperform company pages 10:1 on LinkedIn.</p></div>
+    <div class="math-card"><div class="big">9–18</div><h4>New business accounts/month</h4><p>From targeted LinkedIn + Google campaigns at $5K/month ad spend, at 30% enrollment rate.</p></div>
+    <div class="math-card"><div class="big">+25%</div><h4>Conversion rate increase</h4><p>From fixing the BBB rating and building 50–100 Trustpilot reviews. No additional ad spend required.</p></div>
+    <div class="math-card"><div class="big">$10K</div><h4>Average business account LTV</h4><p>Fees + crypto transaction volume + balance-based revenue over the customer relationship. 10x higher than consumer accounts.</p></div>
+  </div>
+  <p class="math-note">Combined impact at full execution: meaningful inbound from LinkedIn content, 9–18 new business accounts per month from paid campaigns, and a 25% lift in conversion from all existing and future traffic due to trust remediation. These projections assume conservative benchmarks and do not account for the compounding effect of content-driven organic growth.</p>
+</div>
+</div>
+
+<!-- OUTREACH -->
+<div id="outreach">
+<div class="section">
+  <div class="eyebrow">Cold outreach — ready to send</div>
+  <h2 class="serif">Two email approaches for Kip Karani — with our recommendation</h2>
+  <p class="intro-text">Both versions written for a founder-to-founder tone. One clear winner based on Kip's personality and positioning.</p>
+
+  <div class="outreach-tabs">
+    <button class="otab active" onclick="switchTab('va')">Version A — Distribution Gap Approach <span style="opacity:.6;font-weight:400;">(82/100)</span></button>
+    <button class="otab" onclick="switchTab('vb')">Version B — Product Credibility ★ Recommended <span style="opacity:.6;font-weight:400;">(88/100)</span></button>
+  </div>
+
+  <div class="email-panel active" id="va">
+    <div class="email-box">
+      <div class="email-subj">Subject <span>Anytime Capital's distribution gap</span></div>
+      <div class="email-body" id="ema">Kip,
+
+I've been following what you're building at Anytime Capital. The concept is genuinely differentiated — FDIC-insured banking with crypto access in one place is exactly where the market is heading, and you're ahead of it.
+
+The gap I see from the outside isn't the product. It's distribution. You have a platform that 100,000 people should be using, and 1,000 people know it exists.
+
+My team has helped fintech founders close that gap specifically — through content that builds trust at scale, paid campaigns that reach the right ICPs with precision, and reputation systems that unlock the conversion that product quality alone can't achieve.
+
+I've put together a 3-page growth audit for Anytime Capital that maps the specific gaps and the three systems we'd build to close them. Not a generic pitch — a specific plan for your company.
+
+Worth 15 minutes?
+
+[Your Name]</div>
+      <div class="email-actions">
+        <span class="score-badge">Score: 82/100</span>
+        <button class="copy-btn" onclick="copyEm('ema',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Email</button>
+      </div>
+    </div>
+    <div class="email-why">Strengths: Positions as peer-to-peer, leads with product validation, clear on the problem and solution. Weakness: "100,000 people should be using it" is an assumption that could feel presumptuous to a founder who knows his numbers. Stronger for a warm introduction context.</div>
+  </div>
+
+  <div class="email-panel" id="vb">
+    <div class="email-box">
+      <div class="email-subj">Subject <span>The banking + crypto gap</span></div>
+      <div class="email-body" id="emb">Kip,
+
+Most banking apps pretend crypto doesn't exist. Most crypto platforms pretend banking doesn't matter. You built the thing in between — FDIC-insured, fee-free, both in one place.
+
+The product thesis is right. The growth problem is almost entirely trust and visibility.
+
+My team works specifically with fintech founders who have a product that should be growing faster than it is. We build the three systems that close the gap: the content engine that makes you and the brand visible and trusted, the paid acquisition machine that reaches business owners with precision, and the reputation infrastructure that converts the traffic you're already generating.
+
+I've put together a specific growth audit for Anytime Capital — not a generic presentation, but a breakdown of exactly what we see from the outside and the three specific things we'd build.
+
+Shareable in a short Loom if that's easier than a call. Either way — worth a look?
+
+[Your Name]</div>
+      <div class="email-actions">
+        <span class="score-badge">Score: 88/100 ★</span>
+        <button class="copy-btn" onclick="copyEm('emb',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Email</button>
+      </div>
+    </div>
+    <div class="email-why"><strong>Our recommendation:</strong> Version B opens with a product-level insight ("the thing in between") that shows we genuinely understand what Kip built — not just that we looked at his website. It names the real problem (trust + visibility) rather than a metric like follower count, which a founder can dismiss. The Loom offer adds a low-friction alternative to a call. Kip is a builder and a visionary — he responds to people who actually understand the problem he's solving.</div>
+  </div>
+</div>
+</div>
+
+<!-- TIMELINE -->
+<div id="plan" class="alt-bg" style="border-top:1px solid var(--border);">
+<div class="section" style="background:transparent;">
+  <div class="eyebrow">Implementation</div>
+  <h2 class="serif">90-day execution timeline</h2>
+  <p class="intro-text">Trust first, then traffic, then conversion. The sequence matters as much as the work.</p>
+  <div class="tl">
+    <div class="tl-item"><div class="tl-phase">Days 1–7 · Trust Emergency</div><h3>BBB Complaint Resolution + Trustpilot Launch</h3><p>Immediately respond to and resolve the open BBB complaint. Set up Trustpilot profile. Send review request email to all 1,000+ existing customers. Target: 50+ Trustpilot reviews within 14 days. This is the fastest trust improvement available and costs almost nothing.</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 8–21 · Content Foundation</div><h3>LinkedIn Content Series + Trust Page Live</h3><p>Kip's LinkedIn content series begins — 3 posts per week from his personal profile. Trust Page built and live on the website with FDIC documentation, licensing info, customer testimonials, and press mentions. "Why We're Different" FAQ page live with direct answers to trust objections.</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 22–45 · Paid Launch</div><h3>LinkedIn + Google Business Banking Campaigns Live</h3><p>Business banking landing page built and live. LinkedIn Ads campaign targeting Atlanta-area business owners and entrepreneurs. Google Ads targeting business banking and crypto account keywords. 5-email business nurture sequence configured in email automation. First business leads arriving.</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 46–60 · Customer Stories</div><h3>Testimonial Campaign + YouTube Launch</h3><p>Customer story campaign: outreach to 20–30 of Anytime Capital's most satisfied customers for written and video testimonials. Featured prominently on website and in ad creative. YouTube channel launched with first 2 videos: "How Anytime Capital Works" and "Why We Built This."</p></div>
+    <div class="tl-item"><div class="tl-phase">Days 61–90 · Press + Optimize</div><h3>Media Pitching + Campaign Optimization</h3><p>3–5 fintech and Atlanta business publication pitches sent per month. Kip's founder story pitched to podcasts and panels relevant to the entrepreneurial and crypto-curious audience. Full campaign data review: which LinkedIn posts drove the most traffic, which ads converted best. Scale what's working.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2>The product is <em>already built.</em><br>What's missing is the world<br>knowing it exists.</h2>
+  <p>Anytime Capital sits at a genuinely rare intersection in fintech. The systems to make that product visible, trusted, and growing are entirely buildable — and the starting point is closer than it looks.</p>
+  <a href="mailto:hello@kairogrowth.com" class="cta-btn">Schedule a Call with Kairo →</a>
+  <p class="closing-note">Confidence score: 71/100 based on confirmed absence of paid advertising, verified low social media presence, confirmed C+ BBB rating, and verified absence of email nurture. Would increase to 90+ with enrollment rate data, average account balances, and customer LTV data.</p>
+</div>
+
+<footer>Prepared by <span>Kairo Growth Agency</span> for Anytime Capital (Kip Karani) · March 2026 · Confidential</footer>
+
+<script>
+function toggleP(id){document.getElementById(id).classList.toggle('open');}
+function switchTab(tab){document.querySelectorAll('.otab').forEach((t,i)=>{t.classList.toggle('active',['va','vb'][i]===tab);});document.querySelectorAll('.email-panel').forEach(p=>{p.classList.toggle('active',p.id===tab);});}
+function copyEm(id,btn){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{const o=btn.innerHTML;btn.innerHTML='✓ Copied!';btn.classList.add('copied');setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('copied');},2000);});}
+const navLinks=document.querySelectorAll('.nav a');
+const sections=['diagnosis','funnel','problems','fixes','math','outreach','plan'];
+window.addEventListener('scroll',()=>{let c='diagnosis';sections.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-110)c=id;});navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c);});});
+</script>
+</body>
+</html>
